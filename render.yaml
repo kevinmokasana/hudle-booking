@@ -1,0 +1,40 @@
+# Render Blueprint: Postgres + NestJS API.
+# Render dashboard -> New -> Blueprint -> pick this repo. You'll be asked for the `sync: false` values.
+databases:
+  - name: hudle-db
+    plan: free
+    region: singapore
+    databaseName: hudle
+    user: hudle
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: hudle-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/api
+    buildCommand: npm ci --include=dev && npm run build
+    # Runs pending migrations, then the idempotent seed (when RUN_SEED=true), then the API.
+    startCommand: npm run start:render
+    healthCheckPath: /venues
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hudle-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: RUN_SEED
+        value: "true"
