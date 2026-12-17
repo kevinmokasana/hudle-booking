@@ -2,6 +2,8 @@
 
 Players find a venue, pick a date, see the slots and book one. Admins manage venues and slots and can see every booking.
 
+**Live:** https://hudle-booking.vercel.app (API on Render; the first request after it has been idle can take about a minute)
+
 - **Frontend:** React 19 (Vite), React Router, Tailwind CSS v4 (`apps/web`)
 - **Backend:** NestJS 11 + TypeScript, TypeORM 0.3 (`apps/api`)
 - **Database:** PostgreSQL (4 tables)
